@@ -1,0 +1,46 @@
+# Configurazione Backend: Utilizza il sistema di login di Netlify
+backend:
+  name: git-gateway
+  branch: master # Assicurati che sia il nome del tuo branch principale
+
+# Impostazioni generali del sito
+site_url: https://gabrieljones.it/agoraCMS/ # Sostituisci con il tuo URL reale
+display_url: https://agora.18f.it
+logo_url: https://gabrieljones.it/images/tuo-logo.png # URL del tuo logo per il pannello admin
+
+# Gestione dei Media (Immagini che caricherai negli appunti)
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Configurazione del Pannello Admin
+show_preview_links: true
+
+collections:
+  - name: "appunti"
+    label: "Archivio Appunti"
+    label_singular: "Sezioni"
+    folder: "content/notebook" # Cartella dove verranno creati i file .md
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    
+    # Struttura gerarchica: Materia / Quaderno / Titolo
+    # Questo creerà automaticamente le cartelle nel tuo repository
+    slug: "{{materia}}/{{quaderno}}/{{title}}"
+    
+    # Campi del modulo di scrittura
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Materia", name: "materia", widget: "string", hint: "Es: Informatica" }
+      - { label: "Quaderno", name: "quaderno", widget: "string", hint: "Es: Algoritmi" }
+      - { label: "Data di Pubblicazione", name: "date", widget: "datetime" }
+      - { 
+          label: "Testo", 
+          name: "body", 
+          widget: "markdown", 
+          minimal: false,
+          buttons: [
+            "bold", "italic", "code", "link", "heading-one", "heading-two", 
+            "quote", "bulleted-list", "numbered-list"
+          ]
+        }
